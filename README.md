@@ -1,20 +1,23 @@
 # VMPOA
 
-An Android starter app for a friendly virtual-machine workspace, built with Kotlin and Material 3 Jetpack Compose.
+VMPOA is an Android starter app built with Kotlin and Material 3 Jetpack Compose.
 
-## Included
+## Current features
 
-- Light Material 3 interface
-- First-launch welcome tutorial (dismissal is saved)
-- Android document picker with persistent read access where supported
-- Selection and basic filename recognition for ISO, IMG, QCOW2, VHD/VHDX, RAW, and TAR.GZ/TGZ files
-- In-app activity console with timestamps
-- Clear messaging that archives must be extracted and that guest booting needs a VM runtime
+- Light interface, first-launch tutorial, and timestamped activity console.
+- Separate **Android**, **PC**, and **Fetcher** categories.
+- Catalog cards with descriptions for Ubuntu, Debian, Fedora, Android-x86, Windows, and macOS.
+- Fetch direct ISO downloads from the catalog into Android's app-specific Downloads folder using `DownloadManager`; Windows and macOS cards open their official information/download pages.
+- Select existing files with Android's document picker.
 
 ## Build
 
-Open this repository in Android Studio (with JDK 17 and Android SDK 35 installed), allow Gradle sync, then run the `app` configuration on an Android device or emulator. The project uses Gradle Kotlin DSL; Android Studio can generate a local Gradle wrapper if needed.
+Open in Android Studio with JDK 17 and Android SDK 35 installed, sync Gradle, and run the `app` configuration. The project uses Gradle Kotlin DSL. The repository does not currently include a Gradle wrapper.
 
-## Important runtime limitation
+## Important limitations
 
-This is the UI and file-selection foundation, not a functioning hypervisor. Android cannot boot arbitrary ISO, IMG, or TAR.GZ files by itself. A real guest-OS launcher needs a compatible virtualization/emulation backend, architecture-specific native binaries, a boot/device implementation, and careful storage and licensing work. TAR.GZ is a compressed archive rather than a directly bootable disk image. The current “Prepare virtual machine” action deliberately reports this limitation instead of pretending to start a guest.
+**Fetching images is not the same as booting them.** This version downloads some listed ISOs, but it does not include a hypervisor/emulator, so it cannot boot or run guest operating systems. A real guest needs a compatible, architecture-specific VM backend and device/display/input integration; support will vary by host device and guest image.
+
+Android-x86 is an image intended for compatible PC hardware/emulators. It is not an Android phone system partition. VMPOA does not repartition the host phone. `.tar.gz` files are archives, not directly bootable images. Windows and macOS image acquisition is not provided by VMPOA; use their publishers' official resources and applicable license terms.
+
+Catalog download links can become outdated. Check publisher pages and verify image checksums/signatures before use. Large ISO downloads consume storage and may use mobile data.
